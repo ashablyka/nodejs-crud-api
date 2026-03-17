@@ -1,0 +1,38 @@
+{
+  "name": "nodejs-crud-api",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=24.10.0",
+    "npm": ">=10.9.2"
+  },
+  "description": "",
+  "homepage": "https://github.com/ashablyka/nodejs-crud-api#readme",
+  "bugs": {
+    "url": "https://github.com/ashablyka/nodejs-crud-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashablyka/nodejs-crud-api.git"
+  },
+  "license": "ISC",
+  "author": "ashablyka",
+  "type": "module",
+  "scripts": {
+    "start:dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "start:prod": "npm run build && npm start",
+    "start:multi": "npm run build && node dist/cluster.js",
+    "check": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test": "tsx --test test/**/*.test.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "fastify": "^5.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
