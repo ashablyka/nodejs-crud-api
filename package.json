@@ -28,7 +28,9 @@
   },
   "dependencies": {
     "dotenv": "^17.3.1",
-    "fastify": "^5.8.2"
+    "fastify": "^5.8.2",
+    "fastify-type-provider-zod": "^6.1.0",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",

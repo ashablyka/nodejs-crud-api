@@ -1,6 +1,11 @@
-import Fastify from "fastify";
+import Fastify, { type FastifyError } from "fastify";
+import {
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from "fastify-type-provider-zod";
 
-import { productRoutes } from "./modules/products/products.route.js";
+import { router } from "./router.js";
 import { AppError } from "./errors.js";
 
 interface BuildAppOptions {
@@ -8,24 +13,31 @@ interface BuildAppOptions {
 }
 
 export const buildApp = ({ logger }: BuildAppOptions) => {
-  const app = Fastify({ logger });
+  const app = Fastify({ logger }).withTypeProvider<ZodTypeProvider>();
+
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
 
   app.setNotFoundHandler((request, reply) => {
     reply
-      .status(404)
-      .send({ message: `Route ${request.method}:${request.url} not found` });
+      .code(404)
+      .send({ message: `Route ${request.method} ${request.url} not found` });
   });
 
-  app.setErrorHandler((error, request, reply) => {
+  app.setErrorHandler((error: FastifyError, request, reply) => {
     if (error instanceof AppError) {
-      return reply.status(error.statusCode).send({ message: error.message });
+      return reply.code(error.statusCode).send({ message: error.message });
+    }
+
+    if (error.validation) {
+      return reply.code(400).send({ message: error.message });
     }
 
     request.log.error(error);
     reply.code(500).send({ message: "Internal server error" });
   });
 
-  app.register(productRoutes, { prefix: "/api/products" });
+  app.register(router, { prefix: "/api" });
 
   return app;
 };

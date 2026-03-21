@@ -8,13 +8,6 @@ export class AppError extends Error {
   }
 }
 
-export class BadRequestError extends AppError {
-  constructor(message = "Bad Request") {
-    super(400, message);
-    this.name = "BadRequestError";
-  }
-}
-
 export class NotFoundError extends AppError {
   constructor(message = "Not Found") {
     super(404, message);
