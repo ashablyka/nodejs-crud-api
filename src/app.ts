@@ -1,8 +1,11 @@
 import Fastify, { type FastifyError } from "fastify";
+import fastifySwagger from "@fastify/swagger";
+import fastifySwaggerUi from "@fastify/swagger-ui";
 import {
   serializerCompiler,
   validatorCompiler,
   type ZodTypeProvider,
+  jsonSchemaTransform,
 } from "fastify-type-provider-zod";
 
 import type { Store } from "./shared/store/store.js";
@@ -21,10 +24,24 @@ export const buildApp = ({ logger, store }: BuildAppOptions) => {
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
+  app.register(fastifySwagger, {
+    openapi: {
+      info: {
+        title: "Products CRUD API",
+        description: "REST API for managing products",
+        version: "1.0.0",
+      },
+      tags: [{ name: "Products" }],
+    },
+    transform: jsonSchemaTransform,
+  });
+
+  app.register(fastifySwaggerUi, {
+    routePrefix: "/docs",
+  });
+
   app.setNotFoundHandler((request) => {
-    throw new NotFoundError(
-      `Route ${request.method} ${request.url} not found`,
-    );
+    throw new NotFoundError(`Route ${request.method} ${request.url} not found`);
   });
 
   app.setErrorHandler((error: FastifyError, request, reply) => {

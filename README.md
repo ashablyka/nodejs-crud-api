@@ -53,6 +53,15 @@ npm run start:multi
 npm test
 ```
 
+## Swagger (API Documentation)
+
+Once the application is running, interactive API documentation is available at:
+
+- **Swagger UI:** `http://localhost:<PORT>/docs`
+- **OpenAPI JSON:** `http://localhost:<PORT>/docs/json`
+
+> Replace `<PORT>` with the value of `PORT` from your `.env` file.
+
 ## API Reference
 
 ### Get all products

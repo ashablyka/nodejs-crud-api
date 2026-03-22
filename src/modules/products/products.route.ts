@@ -24,6 +24,8 @@ export const productRoutes =
       "/",
       {
         schema: {
+          tags: ["Products"],
+          summary: "Get all products",
           response: {
             200: productsResponseSchema,
           },
@@ -39,6 +41,8 @@ export const productRoutes =
       "/:id",
       {
         schema: {
+          tags: ["Products"],
+          summary: "Get product by ID",
           params: productParamsSchema,
           response: {
             200: productResponseSchema,
@@ -57,6 +61,8 @@ export const productRoutes =
       "/",
       {
         schema: {
+          tags: ["Products"],
+          summary: "Create a product",
           body: createProductSchema,
           response: {
             201: productResponseSchema,
@@ -74,6 +80,8 @@ export const productRoutes =
       "/:id",
       {
         schema: {
+          tags: ["Products"],
+          summary: "Replace a product",
           params: productParamsSchema,
           body: replaceProductSchema,
           response: {
@@ -96,6 +104,8 @@ export const productRoutes =
       "/:id",
       {
         schema: {
+          tags: ["Products"],
+          summary: "Delete a product",
           params: productParamsSchema,
           response: {
             204: noContentResponseSchema,
