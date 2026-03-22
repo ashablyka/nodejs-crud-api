@@ -1,0 +1,43 @@
+{
+  "name": "nodejs-crud-api",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=24.10.0",
+    "npm": ">=10.9.2"
+  },
+  "description": "",
+  "homepage": "https://github.com/ashablyka/nodejs-crud-api#readme",
+  "bugs": {
+    "url": "https://github.com/ashablyka/nodejs-crud-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashablyka/nodejs-crud-api.git"
+  },
+  "license": "ISC",
+  "author": "ashablyka",
+  "type": "module",
+  "scripts": {
+    "start:dev": "tsx watch src/server.ts",
+    "start:multi": "tsx src/cluster/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "start:prod": "npm run build && npm start",
+    "check": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test": "tsx --test test/**/*.test.ts"
+  },
+  "dependencies": {
+    "@fastify/reply-from": "^12.6.1",
+    "@fastify/swagger": "^9.7.0",
+    "@fastify/swagger-ui": "^5.2.5",
+    "dotenv": "^17.3.1",
+    "fastify": "^5.8.2",
+    "fastify-type-provider-zod": "^6.1.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
