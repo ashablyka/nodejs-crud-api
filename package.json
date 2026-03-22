@@ -19,14 +19,15 @@
   "type": "module",
   "scripts": {
     "start:dev": "tsx watch src/server.ts",
+    "start:multi": "tsx src/cluster/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "start:prod": "npm run build && npm start",
-    "start:multi": "npm run build && node dist/cluster.js",
     "check": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.test.json",
     "test": "tsx --test test/**/*.test.ts"
   },
   "dependencies": {
+    "@fastify/reply-from": "^12.6.1",
     "dotenv": "^17.3.1",
     "fastify": "^5.8.2",
     "fastify-type-provider-zod": "^6.1.0",

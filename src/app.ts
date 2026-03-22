@@ -5,23 +5,26 @@ import {
   type ZodTypeProvider,
 } from "fastify-type-provider-zod";
 
+import type { Store } from "./shared/store/store.js";
+import type { Product } from "./modules/products/products.types.js";
 import { router } from "./router.js";
-import { AppError } from "./errors.js";
+import { AppError, NotFoundError } from "./shared/errors.js";
 
 interface BuildAppOptions {
   logger: boolean;
+  store: Store<Product>;
 }
 
-export const buildApp = ({ logger }: BuildAppOptions) => {
+export const buildApp = ({ logger, store }: BuildAppOptions) => {
   const app = Fastify({ logger }).withTypeProvider<ZodTypeProvider>();
 
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
-  app.setNotFoundHandler((request, reply) => {
-    reply
-      .code(404)
-      .send({ message: `Route ${request.method} ${request.url} not found` });
+  app.setNotFoundHandler((request) => {
+    throw new NotFoundError(
+      `Route ${request.method} ${request.url} not found`,
+    );
   });
 
   app.setErrorHandler((error: FastifyError, request, reply) => {
@@ -37,7 +40,7 @@ export const buildApp = ({ logger }: BuildAppOptions) => {
     reply.code(500).send({ message: "Internal server error" });
   });
 
-  app.register(router, { prefix: "/api" });
+  app.register(router(store), { prefix: "/api" });
 
   return app;
 };

@@ -4,7 +4,7 @@ import type {
   CreateProductDto,
   ReplaceProductDto,
 } from "./products.types.js";
-import { NotFoundError } from "../../errors.js";
+import { NotFoundError } from "../../shared/errors.js";
 
 export class ProductsService {
   constructor(private readonly repository: ProductsRepository) {}
