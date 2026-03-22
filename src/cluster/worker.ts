@@ -7,7 +7,10 @@ export const startWorker = async () => {
   const { RemoteStore } = await import("../shared/store/remote-store.js");
 
   const port = env.WORKER_PORT;
-  const app = buildApp({ logger: true, store: new RemoteStore() });
+  const app = buildApp({
+    logger: env.NODE_ENV !== "test",
+    store: new RemoteStore(),
+  });
 
   setupGracefulShutdown(app, async () => {
     cluster.disconnect();

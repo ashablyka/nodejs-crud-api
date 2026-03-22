@@ -16,7 +16,7 @@ import { handleStore } from "./store-handler.js";
 import { createRoundRobinIterator } from "./round-robin.js";
 
 export const startPrimary = async (workersCount: number) => {
-  const balancer = Fastify({ logger: true });
+  const balancer = Fastify({ logger: env.NODE_ENV !== "test" });
   await balancer.register(replyFrom);
 
   const store = new Map<string, unknown>();
